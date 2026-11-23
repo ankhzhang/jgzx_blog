@@ -20,6 +20,7 @@ export interface UserProfile {
   created_at: string    // 资料创建时间
   updated_at: string    // 资料更新时间
   is_staff: boolean     // 是否为管理员
+  major: string
 }
 
 /**

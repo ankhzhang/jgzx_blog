@@ -93,7 +93,7 @@ const routes = [
       requiresAdmin: true
     },
     redirect: () => {
-      window.location.href = 'http://localhost:8000/admin/'
+      window.location.href = '/admin/'
       return { path: '/' }
     }
   },

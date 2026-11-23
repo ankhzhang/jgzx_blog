@@ -143,12 +143,32 @@ USE_I18N = True
 
 USE_TZ = False
 
-# Static files (CSS, JavaScript, Images)
-# https://docs.djangoproject.com/en/5.2/howto/static-files/
+# ============================================================
+# ✅ 新增：静态文件配置（生产环境必需）
+# ============================================================
 
-STATIC_URL = 'static/'
+# 静态文件 URL（访问路径）
+STATIC_URL = '/static/'
 
-# Default primary key field type
-# https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
+# 开发环境额外的静态文件目录（可留空）
+STATICFILES_DIRS = [
+    # 如果 jgzx_platform 下有静态文件需要开发时访问，可添加：
+    # BASE_DIR / 'jgzx_platform' / 'static',
+]
+
+# 生产环境：collectstatic 收集的目标目录
+# 执行 python manage.py collectstatic 后，所有静态文件会复制到这里
+STATIC_ROOT = '/var/www/jgzx-static'
+
+# ============================================================
+# ✅ 新增：媒体文件配置（用户上传文件）
+# ============================================================
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+
+# ============================================================
+# ✅ 新增：默认主键类型
+# ============================================================
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'

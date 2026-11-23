@@ -75,8 +75,10 @@ const loading = ref(false)
 const list = ref<ProjectListItem[]>([])
 const statusFilter = ref<ProjectStatus | ''>('')
 
-function statusTagType(status: string) {
-  const map: Record<string, string> = {
+type TagType = 'primary' | 'success' | 'warning' | 'info' | 'danger'
+
+function statusTagType(status: string): TagType {
+  const map: Record<string, TagType> = {
     published: 'success',
     pending: 'warning',
     draft: 'info',

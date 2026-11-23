@@ -63,7 +63,7 @@ export default defineConfig(({ mode }) => {  // 改为函数形式以获取环�
       port: 5173,
       proxy: {
         '/api': {
-          target: env.VITE_API_BASE_URL || 'http://localhost:8000',
+          target: 'http://localhost:8000',
           changeOrigin: true,
           rewrite: (path) => path.replace(/^\/api/, '/api')
         }
@@ -71,8 +71,13 @@ export default defineConfig(({ mode }) => {  // 改为函数形式以获取环�
     },
     // 环境变量定义
     define: {
-      'import.meta.env.VITE_API_BASE_URL': JSON.stringify(env.VITE_API_BASE_URL || 'http://localhost:8000/api'),
+      'import.meta.env.VITE_API_BASE_URL': JSON.stringify(env.VITE_API_BASE_URL || '/api'),
       'import.meta.env.VITE_APP_TITLE': JSON.stringify(env.VITE_APP_TITLE || 'JGZX平台')
+    },
+    // 新增：构建输出配置
+    build: {
+      outDir: '/var/www/jgzx-platform',
+      emptyOutDir: true,
     }
   }
 })

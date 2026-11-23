@@ -194,7 +194,7 @@ async function submit() {
     return
   }
   const skills = form.skill_requirements
-    .map((s) => s.trim())
+    .map((s) => (typeof s === 'string' ? s.trim() : s.desc.trim()))
     .filter(Boolean)
   submitting.value = true
   try {

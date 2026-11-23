@@ -161,8 +161,10 @@ function formatSkill(s: SkillItem): string {
   return typeof s === 'string' ? s : (s.desc || '')
 }
 
-function statusTagType(status: string) {
-  const map: Record<string, string> = {
+type TagType = 'primary' | 'success' | 'warning' | 'info' | 'danger'
+
+function statusTagType(status: string): TagType {
+  const map: Record<string, TagType> = {
     published: 'success',
     pending: 'warning',
     draft: 'info',

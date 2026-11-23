@@ -72,7 +72,7 @@
             show-password
             clearable
           />
-          <div class="form-tip">密码长度至少6位</div>
+          <div class="form-tip">密码长度至少8位</div>
         </el-form-item>
 
         <el-form-item label="确认密码" prop="password2">
@@ -186,8 +186,8 @@ const validateUsername = (rule: any, value: string, callback: any) => {
 const validatePassword = (rule: any, value: string, callback: any) => {
   if (!value) {
     callback(new Error('请输入密码'))
-  } else if (value.length < 6) {
-    callback(new Error('密码长度不能少于6位'))
+  } else if (value.length < 8) {
+    callback(new Error('密码长度不能少于8位'))
   } else {
     callback()
   }

@@ -4,7 +4,7 @@
       <template #header>
         <div class="card-header">
           <h2>修改密码</h2>
-          <p class="subtitle">密码长度至少6位，建议使用字母、数字和符号组合</p>
+          <p class="subtitle">密码长度至少8位，建议使用字母、数字和符号组合</p>
         </div>
       </template>
 
@@ -33,7 +33,7 @@
             show-password
             clearable
           />
-          <div class="form-tip">密码长度至少6位</div>
+          <div class="form-tip">密码长度至少8位</div>
         </el-form-item>
 
         <el-form-item label="确认新密码" prop="confirm_password">
@@ -96,8 +96,8 @@ const passwordForm = reactive({
 const validateNewPassword = (rule: any, value: string, callback: any) => {
   if (!value) {
     callback(new Error('请输入新密码'))
-  } else if (value.length < 6) {
-    callback(new Error('密码长度不能少于6位'))
+  } else if (value.length < 8) {
+    callback(new Error('密码长度不能少于8位'))
   } else {
     callback()
   }
