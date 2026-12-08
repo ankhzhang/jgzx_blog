@@ -153,6 +153,7 @@ import { ElMessage } from 'element-plus'
 import { User, OfficeBuilding, Phone, Message, Clock } from '@element-plus/icons-vue'
 import type { FormInstance, FormRules } from 'element-plus'
 import { useAuthStore } from '@/stores/auth'
+import { departments } from '@/utils/departments'
 import { formatDate } from '@/utils'
 
 const authStore = useAuthStore()
@@ -168,12 +169,6 @@ const profileForm = reactive({
   phone: '',
   bio: ''
 })
-
-const departments = [
-  '管理学院',
-  '统计学院',
-  '物流学院',
-]
 
 const profileRules: FormRules = {
   phone: [

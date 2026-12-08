@@ -151,6 +151,7 @@ import { ElMessage } from 'element-plus'
 import { User, Lock, Document, Phone, Briefcase } from '@element-plus/icons-vue'
 import type { FormInstance, FormRules } from 'element-plus'
 import { useAuthStore } from '@/stores/auth'
+import { departments } from '@/utils/departments'
 import type { RegisterData } from '@/types/user'
 
 const router = useRouter()
@@ -169,12 +170,6 @@ const registerForm = reactive<RegisterData>({
   phone: '',
   department: ''
 })
-
-const departments = [
-  '管理学院',
-  '统计学院',
-  '物流学院',
-]
 
 const validateUsername = (rule: any, value: string, callback: any) => {
   if (!value) {
