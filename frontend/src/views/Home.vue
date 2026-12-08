@@ -85,7 +85,7 @@
           <el-result
             icon="success"
             :title="`欢迎回来，${authStore.fullName}`"
-            :sub-title="`您是${authStore.isStudent ? '学生' : '教师'}身份`"
+            :sub-title="`您是${authStore.isStudent ? '学生' : '教师'}${authStore.isAdmin ? '（管理员）' : ''}身份`"
           >
             <template #extra>
               <el-button type="primary" @click="goToProfile">

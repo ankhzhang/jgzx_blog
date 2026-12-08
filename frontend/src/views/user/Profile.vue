@@ -13,7 +13,7 @@
             <div class="user-name">{{ fullName }}</div>
             <div class="user-role">
               <el-tag :type="user?.identity === 'teacher' ? 'success' : 'info'">
-                {{ user?.identity === 'teacher' ? '教师' : '学生' }}
+                {{ user?.identity === 'teacher' ? '教师' : '学生' }}{{ user?.is_staff ? '（管理员）' : '' }}
               </el-tag>
             </div>
           </div>
