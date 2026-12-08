@@ -3,8 +3,8 @@
     <div class="login-wrapper">
       <div class="login-left">
         <div class="brand">
-          <h1>JGZX 平台</h1>
-          <p>学生项目协同平台</p>
+          <h1><span>双创/学科竞赛</span><span>项目交流平台</span></h1>
+          <p>教产学三方协同平台</p>
         </div>
         <div class="features">
           <div class="feature-item">
@@ -31,33 +31,39 @@
             </div>
           </template>
 
+          <nav class="auth-nav" aria-label="账号入口">
+            <router-link to="/login" aria-current="page">登录</router-link>
+            <router-link to="/register">注册</router-link>
+          </nav>
+
           <el-form
             ref="loginFormRef"
             :model="loginForm"
             :rules="loginRules"
+            label-position="top"
             @submit.prevent="handleLogin"
           >
-            <el-form-item prop="username">
+            <el-form-item prop="username" label="学号/工号">
               <el-input
                 v-model="loginForm.username"
                 placeholder="学号/工号"
                 size="large"
                 :prefix-icon="User"
+                autocomplete="username"
                 clearable
-                @keyup.enter="handleLogin"
               />
             </el-form-item>
 
-            <el-form-item prop="password">
+            <el-form-item prop="password" label="密码">
               <el-input
                 v-model="loginForm.password"
                 type="password"
                 placeholder="密码"
                 size="large"
                 :prefix-icon="Lock"
+                autocomplete="current-password"
                 show-password
                 clearable
-                @keyup.enter="handleLogin"
               />
             </el-form-item>
 
@@ -70,19 +76,12 @@
                 type="primary"
                 size="large"
                 :loading="authStore.isLoading"
-                @click="handleLogin"
+                native-type="submit"
                 class="login-button"
               >
                 登录
               </el-button>
             </el-form-item>
-
-            <div class="register-prompt">
-              还没有账号？
-              <router-link to="/register" class="register-link">
-                立即注册
-              </router-link>
-            </div>
           </el-form>
         </el-card>
       </div>
@@ -155,75 +154,87 @@ const handleLogin = async () => {
 
 <style scoped>
 .login-container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
   min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  padding: 20px;
+  min-height: 100dvh;
+  background: #edf2ff url('@/assets/login-campus-background.png') left bottom / cover no-repeat;
+  color: #233d66;
 }
 
 .login-wrapper {
-  display: flex;
-  max-width: 1000px;
-  width: 100%;
-  background: white;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  align-items: center;
+  width: min(100%, 1440px);
+  min-height: 100%;
+  margin-inline: auto;
+  padding: clamp(24px, 6vw, 96px);
 }
 
 .login-left {
-  flex: 1;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  padding: 60px 40px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  align-self: start;
+  padding-top: clamp(8px, 3vh, 32px);
 }
 
 .brand h1 {
-  font-size: 36px;
-  margin: 0 0 10px;
-  font-weight: 700;
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  font-size: clamp(32px, 4.5vw, 60px);
+  font-weight: 750;
+  line-height: 1.18;
 }
 
 .brand p {
-  font-size: 18px;
-  opacity: 0.9;
-  margin: 0;
+  margin: 16px 0 0;
+  color: #4e6790;
+  font-size: clamp(15px, 1.5vw, 20px);
+  letter-spacing: 0.12em;
 }
 
 .features {
-  margin-top: 60px;
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
 }
 
 .feature-item {
   display: flex;
   align-items: center;
-  margin-bottom: 25px;
-  font-size: 16px;
+  gap: 12px;
+  color: #405c85;
+  font-size: 14px;
 }
 
 .feature-item .el-icon {
-  margin-right: 15px;
-  font-size: 24px;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  color: #365f9b;
+  background: #d9e7fb;
+  font-size: 17px;
 }
 
 .login-right {
-  flex: 1;
-  padding: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  justify-items: end;
+  min-width: 0;
+  --el-color-primary: #426ac0;
 }
 
 .login-card {
-  width: 100%;
-  max-width: 360px;
-  border: none;
-  background: transparent;
+  width: min(100%, 430px);
+  padding: clamp(22px, 3.2vw, 42px);
+  border: 1px solid #fff;
+  border-radius: 26px;
+  background: #ffffffed;
+  box-shadow: 0 18px 52px #42548422;
+}
+
+.login-card :deep(.el-card__header),
+.login-card :deep(.el-card__body) {
+  padding: 0;
+  border: 0;
 }
 
 .login-header {
@@ -232,58 +243,83 @@ const handleLogin = async () => {
 
 .login-header h2 {
   margin: 0;
-  color: #333;
-  font-size: 28px;
+  font-size: 30px;
   font-weight: 700;
 }
 
-.login-header .subtitle {
-  margin: 8px 0 0;
-  color: #999;
+.subtitle {
+  margin: 6px 0 18px;
+  color: #52647a;
   font-size: 14px;
 }
 
-.login-options {
-  display: flex;
-  justify-content: flex-end;
+.auth-nav {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   margin-bottom: 20px;
+  border-bottom: 1px solid #e4eaf5;
+  text-align: center;
+}
+
+.auth-nav a {
+  padding: 10px 4px;
+  color: #52647a;
+  text-decoration: none;
+}
+
+.auth-nav a[aria-current='page'] {
+  border-bottom: 2px solid #426ac0;
+  color: #345bae;
+  font-weight: 600;
+}
+
+.login-card :deep(.el-input__wrapper) {
+  min-height: 44px;
+  border-radius: 9px;
+}
+
+.login-options {
+  margin: -3px 0 12px;
 }
 
 .login-button {
   width: 100%;
-  height: 48px;
+  height: 45px;
+  border: 0;
+  border-radius: 9px;
+  background: linear-gradient(100deg, #3e67be, #625cc2);
+  color: #fff;
   font-size: 16px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
-.register-prompt {
-  text-align: center;
-  color: #666;
-  font-size: 14px;
+.login-button:hover {
+  background: linear-gradient(100deg, #355bad, #544eaf);
 }
 
-.register-link {
-  color: #409eff;
-  text-decoration: none;
-  font-weight: 500;
-}
+@media (max-width: 720px) {
+  .login-container {
+    background: radial-gradient(ellipse at top left, #e1edff, transparent 65%), #eeebfc;
+  }
 
-.register-link:hover {
-  text-decoration: underline;
-}
-
-@media (max-width: 768px) {
   .login-wrapper {
-    flex-direction: column;
-    max-width: 400px;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: 24px;
+    padding: 24px 16px;
   }
 
   .login-left {
-    padding: 40px 20px;
+    padding-top: 0;
+    text-align: center;
+  }
+
+  .features {
+    display: none;
   }
 
   .login-right {
-    padding: 30px 20px;
+    justify-items: center;
   }
 }
 </style>

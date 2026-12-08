@@ -1,6 +1,6 @@
 <template>
   <div class="register-container">
-    <el-card class="register-card" shadow="hover">
+    <el-card class="register-card" shadow="never">
       <template #header>
         <div class="register-header">
           <h2>注册账号</h2>
@@ -12,10 +12,11 @@
         ref="registerFormRef"
         :model="registerForm"
         :rules="registerRules"
-        label-width="80px"
+        class="register-form"
+        label-position="top"
         @submit.prevent="handleRegister"
       >
-        <el-form-item label="身份" prop="identity">
+        <el-form-item label="身份" prop="identity" class="identity-field">
           <el-radio-group v-model="registerForm.identity">
             <el-radio label="student" size="large">
               <span class="identity-option">
@@ -113,12 +114,12 @@
           </el-select>
         </el-form-item>
 
-        <el-form-item>
+        <el-form-item class="actions-field">
           <div class="form-actions">
             <el-button
               type="primary"
               :loading="authStore.isLoading"
-              @click="handleRegister"
+              native-type="submit"
               class="submit-button"
               size="large"
             >
@@ -267,36 +268,83 @@ const handleRegister = async () => {
 
 <style scoped>
 .register-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  display: grid;
+  justify-items: center;
+  align-items: start;
   min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  padding: 40px 20px;
+  min-height: 100dvh;
+  padding: clamp(16px, 4vh, 40px) 16px;
+  background: radial-gradient(ellipse at top left, #e1edff, transparent 65%), #eeebfc;
+  color: #233d66;
+  --el-color-primary: #426ac0;
 }
 
 .register-card {
-  width: 100%;
-  max-width: 700px;
-  border-radius: 16px;
+  width: min(100%, 740px);
+  margin-block: auto;
+  padding: clamp(18px, 4vw, 32px);
+  border: 1px solid #fff;
+  border-radius: 24px;
+  background: #ffffffed;
+  box-shadow: 0 18px 52px #42548422;
+}
+
+.register-card :deep(.el-card__header),
+.register-card :deep(.el-card__body) {
+  padding: 0;
+  border: 0;
 }
 
 .register-header {
+  margin-bottom: 18px;
   text-align: center;
-  padding: 20px 0 10px;
 }
 
 .register-header h2 {
   margin: 0;
-  color: #333;
   font-size: 28px;
   font-weight: 700;
 }
 
-.register-header .subtitle {
-  margin: 8px 0 0;
-  color: #999;
+.subtitle {
+  margin: 6px 0 0;
+  color: #52647a;
   font-size: 14px;
+}
+
+.register-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 20px;
+}
+
+.register-form > :deep(.el-form-item) {
+  min-width: 0;
+  margin-bottom: 18px;
+}
+
+.register-form > :deep(.el-divider),
+.register-form > .identity-field,
+.register-form > .actions-field {
+  grid-column: 1 / -1;
+}
+
+.register-form > :deep(.el-divider) {
+  margin: 9px 0 17px;
+  border-color: #e4eaf5;
+}
+
+.register-form :deep(.el-divider__text) {
+  padding-inline: 10px;
+  color: #405c85;
+  background: #fafaff;
+  font-weight: 600;
+}
+
+.register-form :deep(.el-input__wrapper),
+.register-form :deep(.el-select__wrapper) {
+  min-height: 40px;
+  border-radius: 9px;
 }
 
 .identity-option {
@@ -306,27 +354,44 @@ const handleRegister = async () => {
 }
 
 .form-tip {
-  font-size: 12px;
-  color: #999;
+  width: 100%;
   margin-top: 4px;
+  color: #52647a;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.register-form > .actions-field {
+  margin: 0;
 }
 
 .form-actions {
   display: flex;
-  gap: 20px;
-  margin-top: 20px;
+  flex-wrap: wrap;
+  width: 100%;
+  gap: 10px;
+}
+
+.form-actions :deep(.el-button) {
+  margin: 0;
+  border-radius: 9px;
 }
 
 .submit-button {
   flex: 1;
-  height: 48px;
-  font-size: 16px;
+  border: 0;
+  background: linear-gradient(100deg, #3e67be, #625cc2);
+  color: #fff;
+  font-weight: 600;
 }
 
-.agreement {
-  text-align: center;
-  margin-top: 20px;
-  font-size: 14px;
-  color: #666;
+.submit-button:hover {
+  background: linear-gradient(100deg, #355bad, #544eaf);
+}
+
+@media (max-width: 560px) {
+  .register-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 </style>

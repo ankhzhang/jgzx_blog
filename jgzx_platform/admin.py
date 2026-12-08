@@ -425,6 +425,6 @@ class CustomAdminSite(AdminSite):
 # 创建自定义 admin 实例
 custom_admin_site = CustomAdminSite(name='customadmin')
 
-admin.site.site_header = '教改项目平台管理后台'
-admin.site.site_title = '教改项目平台'
+admin.site.site_header = '双创/学科竞赛交流平台管理后台'
+admin.site.site_title = admin.site.site_header
 admin.site.index_title = '后台管理首页'

@@ -6,7 +6,7 @@
       <el-header>
         <div class="header-content">
           <div class="logo">
-            <h2>JGZX 平台</h2>
+            <h2>双创/学科竞赛项目交流平台</h2>
           </div>
           <div class="nav-menu">
             <router-link to="/">首页</router-link>
@@ -66,7 +66,7 @@
         <el-header class="guest-header">
           <div class="header-content guest-header-content">
             <router-link to="/projects" class="logo">
-              <h2>JGZX 平台</h2>
+              <h2>双创/学科竞赛项目交流平台</h2>
             </router-link>
             <div class="guest-nav">
               <router-link to="/projects">项目</router-link>

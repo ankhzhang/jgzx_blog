@@ -24,7 +24,7 @@
           @change="onTopCategoryChange"
         >
           <el-radio-button label="all">全部</el-radio-button>
-          <el-radio-button label="research">科研</el-radio-button>
+          <el-radio-button label="research">科研教研项目</el-radio-button>
           <el-radio-button label="competition">竞赛</el-radio-button>
           <el-radio-button label="innovation">大创项目</el-radio-button>
         </el-radio-group>
@@ -36,7 +36,7 @@
           @change="fetchList"
         >
           <el-option label="全部类别" value="" />
-          <el-option label="教师科研项目" value="teacher_research" />
+          <el-option label="科研教研项目" value="teacher_research" />
           <el-option label="学科竞赛" value="subject_competition" />
           <el-option label="大创项目-创新类" value="innovation_innov" />
           <el-option label="大创项目-创业类" value="innovation_venture" />

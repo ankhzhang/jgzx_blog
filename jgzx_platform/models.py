@@ -50,7 +50,7 @@ class Project(models.Model):
         ('teacher', '教师项目'),
     )
     CATEGORY_CHOICES = (
-        ('teacher_research', '教师科研项目'),
+        ('teacher_research', '科研教研项目'),
         ('subject_competition', '学科竞赛'),
         ('innovation_innov', '大创项目-创新类'),
         ('innovation_venture', '大创项目-创业类'),

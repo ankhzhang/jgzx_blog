@@ -25,7 +25,7 @@
         </el-form-item>
         <el-form-item label="项目类别" prop="category">
           <el-select v-model="form.category" placeholder="请选择" style="width: 100%">
-            <el-option label="教师科研项目" value="teacher_research" />
+            <el-option label="科研教研项目" value="teacher_research" />
             <el-option label="学科竞赛" value="subject_competition" />
             <el-option label="大创项目-创新类" value="innovation_innov" />
             <el-option label="大创项目-创业类" value="innovation_venture" />

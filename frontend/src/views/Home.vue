@@ -5,7 +5,7 @@
 <!--      <el-header>-->
 <!--        <div class="header-content">-->
 <!--          <div class="logo">-->
-<!--            <h2>JGZX 平台</h2>-->
+<!--            <h2>双创/学科竞赛项目交流平台</h2>-->
 <!--          </div>-->
 <!--          <div class="user-info flex-center">-->
 <!--            <span class="welcome">欢迎，{{ authStore.fullName }}</span>-->
@@ -47,6 +47,33 @@
 <!--      </el-header>-->
 
       <el-main>
+        <header>
+          <h1>双创/学科竞赛项目交流平台</h1>
+          <p>教产学三方协同平台</p>
+        </header>
+
+        <el-card class="category-card" shadow="never">
+          <template #header>
+            <div class="card-header">
+              <h3>首页分类目录</h3>
+            </div>
+          </template>
+          <div class="category-grid">
+            <el-card class="category-item" shadow="hover" @click="goToCategory('research')">
+              <h4>科研教研项目</h4>
+              <p>查看科研教研项目与合作机会</p>
+            </el-card>
+            <el-card class="category-item" shadow="hover" @click="goToCategory('competition')">
+              <h4>竞赛</h4>
+              <p>快速浏览学科竞赛项目与组队需求</p>
+            </el-card>
+            <el-card class="category-item" shadow="hover" @click="goToCategory('innovation')">
+              <h4>大创项目</h4>
+              <p>查看创新类、创业类大创项目招募</p>
+            </el-card>
+          </div>
+        </el-card>
+
         <el-card class="welcome-card" shadow="hover">
           <template #header>
             <div class="card-header flex-between">
@@ -69,28 +96,6 @@
               </el-button>
             </template>
           </el-result>
-        </el-card>
-
-        <el-card class="category-card" shadow="never">
-          <template #header>
-            <div class="card-header">
-              <h3>首页分类目录</h3>
-            </div>
-          </template>
-          <div class="category-grid">
-            <el-card class="category-item" shadow="hover" @click="goToCategory('research')">
-              <h4>科研</h4>
-              <p>查看教师科研相关项目与合作机会</p>
-            </el-card>
-            <el-card class="category-item" shadow="hover" @click="goToCategory('competition')">
-              <h4>竞赛</h4>
-              <p>快速浏览学科竞赛项目与组队需求</p>
-            </el-card>
-            <el-card class="category-item" shadow="hover" @click="goToCategory('innovation')">
-              <h4>大创项目</h4>
-              <p>查看创新类、创业类大创项目招募</p>
-            </el-card>
-          </div>
         </el-card>
       </el-main>
     </el-container>
