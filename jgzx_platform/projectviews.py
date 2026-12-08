@@ -2,10 +2,16 @@
 from rest_framework import views, status, permissions
 from rest_framework.response import Response
 from django.utils import timezone
-from django.db.models import Q
+from django.db.models import F, Q
+from django.db.models.functions import Now
 
 from .models import Project
-from .project_visibility import is_project_publicly_visible, public_project_visibility_q
+from .project_visibility import (
+    end_expired_projects,
+    is_project_publicly_visible,
+    public_project_visibility_q,
+    refresh_expired_project,
+)
 from .serializers import (
     ProjectListSerializer,
     ProjectDetailSerializer,
@@ -78,6 +84,7 @@ class ProjectListCreateView(views.APIView, ProjectQuerysetMixin):
             qs = qs.filter(category=category)
         if publisher_role and publisher_role in dict(Project.PUBLISHER_ROLE_CHOICES):
             qs = qs.filter(publisher_role=publisher_role)
+        end_expired_projects(qs, now=timezone.now())
         if status_filter and status_filter in dict(Project.STATUS_CHOICES):
             qs = qs.filter(status=status_filter)
         if tag:
@@ -280,20 +287,17 @@ class ProjectCloseRecruitView(views.APIView):
             return Response({'error': '项目不存在'}, status=status.HTTP_404_NOT_FOUND)
         if project.publisher_id != request.user.id and not request.user.is_staff:
             return Response({'error': '无权限'}, status=status.HTTP_403_FORBIDDEN)
-        if project.status not in ('published', 'recruit_full', 'ended'):
-            return Response({'error': '仅已发布/已招满/已结束可操作'}, status=status.HTTP_400_BAD_REQUEST)
-        # 添加：已结束状态不允许更改
+        refresh_expired_project(project, now=timezone.now())
         if project.status == 'ended':
             return Response({'error': '已结束状态不可更改'}, status=status.HTTP_400_BAD_REQUEST)
+        if project.status not in ('published', 'recruit_full'):
+            return Response({'error': '仅已发布或已招满可操作'}, status=status.HTTP_400_BAD_REQUEST)
         body = CloseRecruitBodySerializer(data=request.data)
         if not body.is_valid():
             return Response(body.errors, status=status.HTTP_400_BAD_REQUEST)
         target = body.validated_data['target']
 
-        project.status = target
-        project.version += 1
-        project.save(update_fields=['status', 'version', 'updated_at'])
-        return Response(ProjectDetailSerializer(project).data)
+        return _change_recruitment_status(project, target)
 
 
 class ResumeRecruitView(views.APIView):
@@ -309,14 +313,25 @@ class ResumeRecruitView(views.APIView):
         if not (request.user.is_staff or project.publisher_id == request.user.id):
             return Response({'error': '无权限'}, status=status.HTTP_403_FORBIDDEN)
 
-        # 仅已招满状态可恢复
+        refresh_expired_project(project, now=timezone.now())
+        if project.status == 'ended':
+            return Response({'error': '已结束状态不可更改'}, status=status.HTTP_400_BAD_REQUEST)
         if project.status != 'recruit_full':
             return Response({'error': '仅已招满状态可恢复招募'}, status=status.HTTP_400_BAD_REQUEST)
 
-        project.status = 'published'
-        project.version += 1
-        project.save(update_fields=['status', 'version', 'updated_at'])
-        return Response(ProjectDetailSerializer(project).data)
+        return _change_recruitment_status(project, 'published')
+
+
+def _change_recruitment_status(project, target):
+    updated = Project.objects.filter(
+        pk=project.pk, version=project.version, status=project.status,
+        deleted_at__isnull=True, deadline__gt=Now(),
+    ).update(status=target, version=F('version') + 1, updated_at=Now())
+    if not updated:
+        end_expired_projects(Project.objects.filter(pk=project.pk), now=timezone.now())
+        return Response({'error': '项目已到期或状态已变化，请刷新后查看'}, status=status.HTTP_409_CONFLICT)
+    project.refresh_from_db()
+    return Response(ProjectDetailSerializer(project).data)
 
 
 # ---------- 下架 ----------

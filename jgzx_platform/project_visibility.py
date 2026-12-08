@@ -7,7 +7,7 @@
 
 发布者本人、管理员不受此限制。
 """
-from django.db.models import Q
+from django.db.models import F, Q
 from django.utils import timezone
 
 
@@ -26,19 +26,20 @@ def public_project_visibility_q(*, now=None):
     )
 
 
+def end_expired_projects(queryset, *, now):
+    return queryset.filter(
+        status__in=('published', 'recruit_full'), deadline__lte=now
+    ).update(status='ended', version=F('version') + 1, updated_at=now)
+
+
+def refresh_expired_project(project, *, now):
+    if project.status in ('published', 'recruit_full') and project.deadline <= now:
+        end_expired_projects(type(project).objects.filter(pk=project.pk), now=now)
+        project.refresh_from_db()
+
+
 def is_project_publicly_visible(project, *, now=None) -> bool:
+    refresh_expired_project(project, now=now or timezone.now())
     if project.status not in ('published', 'recruit_full', 'ended'):
         return False
-    now = now or timezone.now()
-
-    # 惰性更新：如果已发布且过了截止时间，自动更新为已结束
-    if project.status == 'published' and project.deadline <= now:
-        project.status = 'ended'
-        project.save(update_fields=['status', 'updated_at'])
-        return project.is_visible_when_ended
-
-    if project.status == 'published' and project.deadline > now:
-        return True
-
-    ended = project.status in ('recruit_full', 'ended') or project.deadline <= now
-    return ended and project.is_visible_when_ended
+    return project.status == 'published' or project.is_visible_when_ended
