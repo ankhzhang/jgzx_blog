@@ -133,12 +133,20 @@ const router = createRouter({
   }
 })
 
+let restoredLoginChecked = false
+
 // 全局前置守卫
 router.beforeEach(async (to, from, next) => {
   // 设置页面标题
   document.title = `${to.meta.title || '双创/学科竞赛项目交流平台'} - 双创/学科竞赛项目交流平台`
 
   const authStore = useAuthStore()
+  if (!restoredLoginChecked) {
+    restoredLoginChecked = true
+    if (authStore.isAuthenticated) {
+      await authStore.fetchProfile()
+    }
+  }
   const isAuthenticated = authStore.isAuthenticated
   const isAdmin = authStore.isAdmin
 

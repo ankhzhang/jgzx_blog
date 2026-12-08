@@ -47,10 +47,11 @@ INSTALLED_APPS = [
 ]
 
 # 添加 DRF 全局配置
+LOGIN_MAX_AGE_SECONDS = 6 * 60 * 60
+
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': [
-        'rest_framework.authentication.TokenAuthentication',  # 优先使用 Token
-        'rest_framework.authentication.SessionAuthentication',  # 兼容后台管理
+        'jgzx_platform.authentication.ExpiringTokenAuthentication',
     ],
     # 默认权限设置为必须登录，但我们会在登录/注册视图中单独设为 AllowAny
     'DEFAULT_PERMISSION_CLASSES': [

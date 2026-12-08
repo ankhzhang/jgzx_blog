@@ -32,6 +32,7 @@ import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
 export default defineConfig(({ mode }) => {  // 改为函数形式以获取环境变量
   // 加载环境变量
   const env = loadEnv(mode, process.cwd())
+  const backendTarget = env.VITE_DEV_BACKEND_URL || 'http://localhost:8000'
 
   return {
     plugins: [
@@ -62,8 +63,16 @@ export default defineConfig(({ mode }) => {  // 改为函数形式以获取环�
     server: {
       port: 5173,
       proxy: {
+        '/admin/': {
+          target: backendTarget,
+          changeOrigin: true
+        },
+        '/static/': {
+          target: backendTarget,
+          changeOrigin: true
+        },
         '/api': {
-          target: 'http://localhost:8000',
+          target: backendTarget,
           changeOrigin: true,
           rewrite: (path) => path.replace(/^\/api/, '/api')
         }
@@ -76,7 +85,7 @@ export default defineConfig(({ mode }) => {  // 改为函数形式以获取环�
     },
     // 新增：构建输出配置
     build: {
-      outDir: '/var/www/jgzx-platform',
+      outDir: env.VITE_BUILD_OUT_DIR || '/var/www/jgzx-platform',
       emptyOutDir: true,
     }
   }

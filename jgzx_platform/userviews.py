@@ -1,6 +1,7 @@
 from rest_framework import views, status, permissions, generics
 from rest_framework.response import Response
 from rest_framework.authtoken.models import Token
+from django.conf import settings
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.models import User
 from django.db.models import Q
@@ -19,6 +20,7 @@ from .serializers import (
 class RegisterView(views.APIView):
     """学生自主注册"""
     permission_classes = [permissions.AllowAny]
+    authentication_classes = []
 
     def post(self, request):
         serializer = UserRegisterSerializer(data=request.data)
@@ -50,6 +52,7 @@ class LoginView(views.APIView):
 
     """用户登录"""
     permission_classes = [permissions.AllowAny]
+    authentication_classes = []
 
     def post(self, request):
         username = request.data.get('username')  # 这里的 username 对应学号/工号
@@ -75,6 +78,7 @@ class LoginView(views.APIView):
         token, _ = Token.objects.get_or_create(user=user)
 
         login(request, user)
+        request.session.set_expiry(settings.LOGIN_MAX_AGE_SECONDS)
         return Response({
             'user': UserProfileSerializer(user.profile).data,
             'token': token.key,
@@ -89,10 +93,6 @@ class LogoutView(views.APIView):
     def post(self, request):
         Token.objects.filter(user=request.user).delete()
         logout(request)
-        # 彻底清除 session
-        request.session.flush()
-        # 设置 session 过期时间为 2 小时（7200秒）
-        request.session.set_expiry(7200)
         return Response({'message': '登出成功'})
 
 
